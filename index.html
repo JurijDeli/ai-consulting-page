@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI dla nauki, laboratoriów i firm technicznych</title>
+  <meta name="description" content="Doktor technologii chemicznej pomaga praktycznie wykorzystać AI w researchu, raportach, Excelu, analizie PDF, transkrypcji nagrań i automatyzacji pracy." />
+  <style>
+    :root {
+      --bg: #020617;
+      --panel: rgba(15, 23, 42, 0.78);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --soft: #94a3b8;
+      --cyan: #67e8f9;
+      --border: rgba(103, 232, 249, 0.18);
+      --border2: rgba(148, 163, 184, 0.18);
+      --shadow: rgba(8, 145, 178, 0.22);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(34, 211, 238, 0.18), transparent 30rem),
+        radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.16), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; border: 0; }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 32px 0 56px;
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .brand {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      padding: 14px 20px;
+      background: var(--cyan);
+      color: #06111a;
+      font-weight: 800;
+      box-shadow: 0 18px 50px var(--shadow);
+      transition: transform 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .button:hover { transform: translateY(-1px); background: #a5f3fc; }
+
+    .button.secondary {
+      background: rgba(15, 23, 42, 0.82);
+      color: var(--text);
+      border: 1px solid var(--border2);
+      box-shadow: none;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.14fr 0.86fr;
+      gap: 48px;
+      align-items: center;
+      padding-bottom: 72px;
+    }
+
+    .badge {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      background: rgba(103, 232, 249, 0.09);
+      color: #cffafe;
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 6vw, 4.85rem);
+      line-height: 1.02;
+      letter-spacing: -0.055em;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 26px 0 0;
+      font-size: 1.16rem;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .hint {
+      margin: 10px 0 0;
+      color: var(--soft);
+      font-size: 0.92rem;
+    }
+
+    .hero-card, .card, .contact-box {
+      border: 1px solid var(--border2);
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border-radius: 32px;
+    }
+
+    .hero-card {
+      padding: 32px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+      border-color: var(--border);
+    }
+
+    .icon-big {
+      width: 70px;
+      height: 70px;
+      display: grid;
+      place-items: center;
+      border-radius: 22px;
+      background: rgba(103, 232, 249, 0.12);
+      font-size: 2.1rem;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -0.035em;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+
+    .section { padding: 58px 0; }
+
+    .section-title {
+      max-width: 800px;
+      margin-bottom: 34px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      padding: 28px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(103, 232, 249, 0.42);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: rgba(103, 232, 249, 0.1);
+      font-size: 1.65rem;
+      margin-bottom: 20px;
+    }
+
+    .card p, .hero-card p, .contact-box p {
+      color: var(--muted);
+      margin: 14px 0 0;
+    }
+
+    .price {
+      color: var(--cyan);
+      font-size: 1.65rem;
+      font-weight: 850;
+      margin-top: 12px;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+      margin: 24px 0 0;
+      color: var(--muted);
+    }
+
+    li { margin: 10px 0; }
+
+    .contact-box {
+      padding: 38px;
+      background: linear-gradient(135deg, rgba(103, 232, 249, 0.12), rgba(15, 23, 42, 0.82));
+      border-color: var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .small {
+      color: var(--soft) !important;
+      font-size: 0.93rem;
+    }
+
+    footer {
+      padding: 22px 0 42px;
+      color: var(--soft);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .grid-3, .grid-2, .contact-box {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-bottom: 36px;
+      }
+
+      .button { width: 100%; }
+      .hero-actions { flex-direction: column; }
+      .hero { padding-bottom: 36px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="container">
+      <nav class="nav">
+        <div>
+          <p class="eyebrow">AI consulting · R&D · laboratoria</p>
+          <p class="brand">AI dla nauki, laboratoriów i firm technicznych</p>
+        </div>
+        <button class="button phone-reveal" type="button">Pokaż numer</button>
+      </nav>
+
+      <section class="hero">
+        <div>
+          <div class="badge">Doktor technologii chemicznej · praktyczne wdrażanie AI</div>
+          <h1>Wykorzystaj AI w pracy naukowej, technicznej i laboratoryjnej</h1>
+          <p class="lead">
+            Pomagam praktycznie używać narzędzi AI przy realnych zadaniach: researchu, analizie PDF-ów, raportach,
+            Excelu, danych, dokumentacji technicznej, transkrypcji nagrań i automatyzacji powtarzalnych czynności.
+          </p>
+          <div class="hero-actions">
+            <button class="button phone-reveal" type="button">Pokaż numer</button>
+            <a class="button secondary" href="#oferta">Zobacz zakres usług</a>
+          </div>
+          <p class="hint">Numer telefonu pojawi się dopiero po kliknięciu przycisku.</p>
+        </div>
+
+        <aside class="hero-card">
+          <div class="icon-big">⚗️</div>
+          <h2>Nie ogólne szkolenie z ChatGPT.</h2>
+          <p>
+            Przynosisz swój problem, plik, raport, tabelę, artykuł albo nagranie — wychodzisz z gotowym rozwiązaniem,
+            uporządkowanym materiałem albo jasnym planem dalszej pracy.
+          </p>
+          <ul>
+            <li>✓ Google Meet / Discord / MS Teams</li>
+            <li>✓ Konsultacje, workflow, szkolenia i wdrożenia</li>
+            <li>✓ Poufna praca na materiałach klienta</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="oferta" class="section">
+        <div class="section-title">
+          <p class="eyebrow">Zakres usług</p>
+          <h2>AI jako praktyczne narzędzie do pracy z wiedzą, danymi i dokumentacją</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">📚</div>
+            <h3>Research i analiza PDF</h3>
+            <p>Analiza artykułów naukowych, szybki research literaturowy, porównania publikacji i porządkowanie źródeł.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📄</div>
+            <h3>Raporty i sprawozdania</h3>
+            <p>Pomoc w porządkowaniu raportów, opisów wyników, dokumentacji technicznej i materiałów badawczych.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">📊</div>
+            <h3>Excel i analiza danych</h3>
+            <p>Tabele, wykresy, analiza danych, interpretacja wyników i przygotowanie czytelnych zestawień.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🤖</div>
+            <h3>AI workflow i prompty</h3>
+            <p>Praktyczne użycie ChatGPT, Claude, Perplexity, Gemini, NotebookLM i innych narzędzi AI w codziennej pracy.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🎙️</div>
+            <h3>Transkrypcja nagrań</h3>
+            <p>Zamiana nagrań spotkań, seminariów, wykładów i obron na tekst, streszczenia, protokoły i listy zadań.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🖥️</div>
+            <h3>Wdrożenia techniczne</h3>
+            <p>Przy większych projektach możliwe wsparcie programistyczne, serwerowe, dobór subskrypcji AI i konfiguracja narzędzi.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-icon">🎓</div>
+            <h2>Dla naukowców i doktorantów</h2>
+            <p>
+              Research literaturowy, analiza PDF, struktura artykułu, porządkowanie wyników, praca z Excelem,
+              przygotowanie prezentacji, streszczeń, wniosków i workflow od literatury do publikacji.
+            </p>
+          </article>
+          <article class="card">
+            <div class="card-icon">🏢</div>
+            <h2>Dla firm technicznych i R&D</h2>
+            <p>
+              Dobór narzędzi AI, szkolenie pracowników, automatyzacja raportów, baza wiedzy, praca z dokumentacją,
+              danymi, procedurami oraz wsparcie przy wdrożeniu technicznym.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">
+          <p class="eyebrow">Pakiety</p>
+          <h2>Zacznij od jednej konsultacji, a większe tematy rozwijaj etapami</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Konsultacja online</h3>
+            <div class="price">100 zł / 60 min</div>
+            <p>Przynosisz problem, plik, raport, artykuł lub tabelę — wspólnie tworzymy rozwiązanie albo plan działania.</p>
+          </article>
+          <article class="card">
+            <h3>Indywidualny workflow AI</h3>
+            <div class="price">250–400 zł</div>
+            <p>Dobór narzędzi, promptów i schematu pracy pod research, raporty, dokumentację, Excel i dane.</p>
+          </article>
+          <article class="card">
+            <h3>Szkolenie / audyt procesu</h3>
+            <div class="price">od 500 zł</div>
+            <p>Mini-szkolenie dla zespołu, analiza procesu, wskazanie miejsc do automatyzacji i plan wdrożenia AI.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="contact-box">
+          <div>
+            <h2>Kontakt</h2>
+            <p>
+              Zadzwoń po pokazaniu numeru i opisz krótko swój problem: raport z badań, research do artykułu, Excel z wynikami,
+              analiza PDF, transkrypcja spotkania albo workflow AI dla firmy.
+            </p>
+            <p class="small">
+              Nie piszę prac ani sprawozdań za kogoś. Pomagam zrozumieć, uporządkować, sprawdzić, poprawić i usprawnić pracę.
+            </p>
+          </div>
+          <button class="button phone-reveal" type="button">Pokaż numer</button>
+        </div>
+      </section>
+
+      <footer>
+        © AI dla nauki, laboratoriów i firm technicznych · Kontakt dostępny po kliknięciu „Pokaż numer”
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const phoneParts = ["791", "524", "798"];
+    const phoneDisplay = phoneParts.join(" ");
+    const phoneHref = "tel:" + phoneParts.join("");
+
+    function revealPhoneNumbers() {
+      document.querySelectorAll(".phone-reveal").forEach((button) => {
+        const link = document.createElement("a");
+        link.className = button.className;
+        link.href = phoneHref;
+        link.textContent = phoneDisplay;
+        link.setAttribute("aria-label", "Zadzwoń pod pokazany numer telefonu");
+        button.replaceWith(link);
+      });
+    }
+
+    document.querySelectorAll(".phone-reveal").forEach((button) => {
+      button.addEventListener("click", revealPhoneNumbers);
+    });
+  </script>
+</body>
+</html>
